@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Natal ❤️</title>
+<style>
+  :root { --wine:#762b35; --gold:#e7c98b; --cream:#fff8ed; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
+    color:var(--cream); font-family:Georgia, 'Times New Roman', serif;
+    background:
+      radial-gradient(circle at 15% 15%, #ffffff18 0 2px, transparent 3px),
+      radial-gradient(circle at 80% 25%, #ffffff20 0 2px, transparent 3px),
+      radial-gradient(circle at 30% 80%, #ffffff18 0 2px, transparent 3px),
+      linear-gradient(145deg, #173b32, #102a25 55%, #321d29);
+    background-size:110px 110px, 150px 150px, 130px 130px, auto;
+    overflow-x:hidden;
+  }
+  /* Neve */
+  .snow { position:fixed; inset:-20px 0 0; pointer-events:none; overflow:hidden; z-index:0; }
+  .flake { position:absolute; top:-20px; color:#fff8ed; opacity:.75; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translate3d(25px,110vh,0) rotate(180deg); } }
+
+  .wrap { position:relative; z-index:1; width:min(100%, 520px); text-align:center; }
+  .hint { color:#f4dfb5; font:13px Arial,sans-serif; letter-spacing:2px; text-transform:uppercase; margin-bottom:18px; }
+  .card {
+    position:relative; overflow:hidden; border:1px solid #e7c98b99; border-radius:22px;
+    background:linear-gradient(155deg, #8b3541, #5b2534 72%, #3c202d);
+    padding:42px 24px; box-shadow:0 22px 70px #0008;
+  }
+  .card:before, .card:after { content:"✦"; position:absolute; color:var(--gold); opacity:.85; font-size:24px; }
+  .card:before { top:18px; left:20px; } .card:after { bottom:18px; right:20px; }
+  .sprig { color:#d9c18a; font-size:28px; letter-spacing:8px; }
+  h1 { font-size:clamp(38px, 10vw, 58px); line-height:1.05; margin:20px 0 12px; font-weight:normal; }
+  .subtitle { color:#f4dfc7; font-size:17px; margin:0 0 20px; }
+  .secret {
+    display:inline-block; margin:0 auto 25px; padding:10px 14px; max-width:100%;
+    border:1px solid #e7c98b88; border-radius:12px; background:#351d2d66;
+    color:#fff0d6; font:14px/1.45 Arial,sans-serif;
+  }
+  button {
+    border:1px solid var(--gold); border-radius:999px; padding:13px 25px;
+    background:#f6e8ce; color:#542632; font-size:15px; cursor:pointer;
+    font-weight:bold; transition:transform .2s, background .2s;
+  }
+  button:hover { transform:translateY(-2px); background:#fff5e4; }
+
+  /* Abertura animada */
+  .intro {
+    position:fixed; inset:0; z-index:5; display:grid; place-items:center; padding:24px;
+    background:radial-gradient(circle at 50% 35%, #285345, #102a25 68%, #251a25);
+    transition:opacity .7s ease, visibility .7s ease;
+  }
+  .intro.done { opacity:0; visibility:hidden; pointer-events:none; }
+  .intro-inner { width:min(100%,430px); text-align:center; }
+  .intro-kicker { color:#f4dfb5; font:12px Arial,sans-serif; letter-spacing:3px; text-transform:uppercase; }
+  .intro h2 { color:#fff8ed; font-weight:normal; font-size:clamp(28px,8vw,40px); margin:14px 0 6px; }
+  .intro p { color:#ead9c1; font:14px/1.5 Arial,sans-serif; margin:0 0 24px; }
+  .gift-wrap { width:174px; height:170px; margin:0 auto 22px; position:relative; animation:giftFloat 2.4s ease-in-out infinite; }
+  .gift-box { position:absolute; width:150px; height:100px; left:12px; bottom:5px; border-radius:8px; background:linear-gradient(110deg,#9b3545,#6d2638); box-shadow:0 18px 35px #0005; }
+  .gift-lid { position:absolute; z-index:2; width:170px; height:32px; left:2px; bottom:93px; border-radius:7px; background:linear-gradient(#d9b66e,#b88b45); transform-origin:15% 100%; animation:lidWiggle 2.4s ease-in-out infinite; }
+  .gift-ribbon-v { position:absolute; z-index:3; width:22px; height:100px; left:76px; bottom:5px; background:#e7c98b; }
+  .gift-ribbon-h { position:absolute; z-index:3; width:150px; height:17px; left:12px; bottom:47px; background:#e7c98b; }
+  .bow { position:absolute; z-index:4; left:62px; bottom:119px; width:50px; height:27px; }
+  .bow:before,.bow:after { content:""; position:absolute; width:27px; height:20px; border:7px solid #e7c98b; border-radius:22px 22px 5px 22px; }
+  .bow:before { left:-3px; transform:rotate(25deg); }
+  .bow:after { right:-3px; transform:scaleX(-1) rotate(25deg); }
+  .gift-spark { position:absolute; color:#f4dfb5; font-size:20px; animation:spark 1.8s ease-in-out infinite; }
+  .gift-spark.one { top:5px; left:0; } .gift-spark.two { top:22px; right:-2px; animation-delay:.5s; }
+  @keyframes giftFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+  @keyframes lidWiggle { 0%,72%,100%{transform:rotate(0)} 78%{transform:rotate(-5deg)} 86%{transform:rotate(3deg)} }
+  @keyframes spark { 0%,100%{opacity:.25;transform:scale(.7)} 50%{opacity:1;transform:scale(1.2)} }
+
+  .main-content { opacity:0; transform:translateY(14px); transition:opacity .7s ease,transform .7s ease; pointer-events:none; }
+  .main-content.visible { opacity:1; transform:none; pointer-events:auto; }
+  .letter {
+    display:none; text-align:left; margin-top:20px; padding:28px 24px;
+    border-radius:16px; color:#49333a; background:var(--cream);
+    box-shadow:0 12px 35px #0005; line-height:1.65; font-size:16px;
+  }
+  .letter.show { display:block; animation:appear .45s ease both; }
+  .letter h2 { text-align:center; color:var(--wine); font-weight:normal; margin:0 0 20px; }
+  .letter p { margin:0 0 14px; }
+  .sign { text-align:right; color:var(--wine); font-weight:bold; margin-top:22px!important; }
+  .footer { color:#e9d8bd; opacity:.8; font:12px Arial,sans-serif; margin-top:18px; }
+  @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { animation:none!important; transition:none!important; }
+  }
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true">
+  <span class="flake" style="left:8%;animation-duration:9s;font-size:12px">❄</span>
+  <span class="flake" style="left:23%;animation-duration:12s;animation-delay:2s;font-size:9px">✦</span>
+  <span class="flake" style="left:42%;animation-duration:10s;animation-delay:1s;font-size:14px">❄</span>
+  <span class="flake" style="left:67%;animation-duration:13s;animation-delay:3s;font-size:10px">✧</span>
+  <span class="flake" style="left:86%;animation-duration:11s;animation-delay:1s;font-size:13px">❄</span>
+</div>
+
+<section class="intro" id="intro" aria-label="Abertura de Natal">
+  <div class="intro-inner">
+    <div class="intro-kicker">Um presente especial</div>
+    <div class="gift-wrap" aria-hidden="true">
+      <span class="gift-spark one">✦</span><span class="gift-spark two">✧</span>
+      <div class="gift-box"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div>
+      <div class="gift-lid"></div><div class="bow"></div>
+    </div>
+    <h2>Tem uma surpresa pra você ❤️</h2>
+    <p>Preparei uma coisinha com carinho.<br>Toque aqui para abrir seu presente.</p>
+    <button id="startBtn" type="button">Abrir presente 🎁</button>
+  </div>
+</section>
+
+<main class="wrap main-content" id="mainContent">
+  <div class="hint">Uma lembrança feita com carinho</div>
+  <section class="card" aria-label="Capa de Natal">
+    <div class="sprig">✧ ❄ ✧</div>
+    <h1>Feliz Natal</h1>
+    <p class="subtitle">❤️</p>
+    <div class="secret">🤫 Atenção: favor não mostra pra ninguém! ❤️</div><br>
+    <button id="openBtn" type="button" aria-expanded="false" aria-controls="letter">Abrir cartinha</button>
+  </section>
+  <article class="letter" id="letter">
+    <h2>feliz natal ratinho! ❤️</h2>
+    <p>Queria escrever essa carta pra você saber o quão importante você é pra mim.</p>
+    <p>Quero te agradecer por tudo que você fez por mim. Você abriu as portas pra eu começar minha vida e hoje tenho minhas coisas e consigo comprar o que eu quero graças a você.</p>
+    <p>Talvez você nem tenha noção do quanto isso significou pra mim, mas sou muito grato por ter você na minha vida.</p>
+    <p>Você é uma pessoa difícil de lidar às vezes KKK. É chatinha e fica brava com tudo. Nessas horas eu te odeio, mas depois de uma hora já te amo de novo KKKKK.</p>
+    <p>Quero que saiba que pode contar comigo e que desejo tudo de bom pra você.</p>
+    <p>Esse presentinho é simples, mas é de coração. Quando eu ficar rico, vou te dar um bem melhor KKKK.</p>
+    <p>E, novamente, obrigado por tudo que você faz por mim. Obrigado por fazer parte da minha história e por me ajudar tanto neste ano.</p>
+    <p class="sign">Te amo muito! ❤️</p>
+  </article>
+  <div class="footer">Com carinho, neste Natal ✨</div>
+</main>
+
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const intro = document.getElementById('intro');
+  const mainContent = document.getElementById('mainContent');
+  const button = document.getElementById('openBtn');
+  const letter = document.getElementById('letter');
+
+  startBtn.addEventListener('click', () => {
+    intro.classList.add('done');
+    mainContent.classList.add('visible');
+    window.setTimeout(() => intro.remove(), 800);
+  });
+
+  button.addEventListener('click', () => {
+    const isOpen = letter.classList.toggle('show');
+    button.textContent = isOpen ? 'Fechar cartinha' : 'Abrir cartinha';
+    button.setAttribute('aria-expanded', String(isOpen));
+    if (isOpen) letter.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+</script>
+</body>
+</html>
