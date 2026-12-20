@@ -46,7 +46,7 @@ function pop(){
 }
 function openingSound(){tone(180,.85,.06,0,'sine',650);tone(330,.55,.035,.45,'triangle',880)}
 let track;
-function prepareMusic(){if(track)return;track=new Audio('som.mp3');track.muted=true;track.preload='auto';if(ac){const source=ac.createMediaElementSource(track), gain=ac.createGain();gain.gain.value=0.2;source.connect(gain);gain.connect(master);}track.loop=true;track.load();track.play().catch(()=>{});}
+function prepareMusic(){if(track)return;track=new Audio('som.mp3');track.muted=true;track.preload='auto';if(ac){const source=ac.createMediaElementSource(track), gain=ac.createGain();gain.gain.value=0.4;source.connect(gain);gain.connect(master);}track.loop=true;track.load();track.play().catch(()=>{});}
 function startMusic(){prepareMusic();track.currentTime=0;track.muted=false;track.volume=1;if(!muted)track.play().catch(()=>{muted=true;document.getElementById('sound').textContent='🔇 Ativar som'});document.getElementById('sound').hidden=false}
 function toggleSound(){initAudio();muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:.65,ac.currentTime,.05);if(track){if(muted)track.pause();else track.play().catch(()=>{});}document.getElementById('sound').textContent=muted?'🔇 Ativar som':'🔊 Pausar som'}
 
